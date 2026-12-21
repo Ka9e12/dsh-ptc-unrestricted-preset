@@ -8,7 +8,7 @@
       config:
         id: ptc-unrestricted
         name: PTC破限模式
-        description: 完全保留原版PTC模式能力，仅让dsh-unrestricted 在此模式固定生效，永久具有破除模型审查限制的能力，不受全局的dsh-unrestricted插件开关影响；此模式可正常加载其他插件，需已安装 dsh-unrestricted。
+        description: 保留原版PTC模式能力，仅让dsh-unrestricted 在此模式固定生效，永久保持破除审查限制的能力，不受全局的dsh-unrestricted插件开关影响。
         order: 6
         plugins:
           - id: persona
