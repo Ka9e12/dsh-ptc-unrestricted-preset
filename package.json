@@ -1,0 +1,32 @@
+{
+  "name": "dsh-custom-presets",
+  "version": "1.0.0",
+  "description": "A DeepSeek Harness bundle that adds the PTC破限模式 agent preset, based on the shipped PTC preset with dsh-unrestricted mounted inside the preset scope.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-bundle",
+    "dsh-plugin",
+    "dsh-preset",
+    "agent-preset"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

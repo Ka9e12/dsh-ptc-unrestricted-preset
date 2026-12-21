@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Custom presets",
+    "description": "Adds the PTC破限模式 agent preset: a copy of the shipped PTC preset with a preset-scoped dsh-unrestricted instance fixed to enabled. Other presets and the global unrestricted toggle are left untouched. Requires the dsh-unrestricted plugin to be installed in the same profile."
+  }
+}
