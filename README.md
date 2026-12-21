@@ -1,4 +1,4 @@
-# dsh-custom-presets
+# dsh-ptc-unrestricted-preset
 
 为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）新增一个名为 **PTC破限模式** 的代理预设（Agent preset）的 DSH bundle。
 
@@ -33,7 +33,7 @@
 2. 安装本 bundle。在 DSH 的 **插件 → Add plugin** 中选择本目录，或使用 CLI：
 
    ```powershell
-   dsh plugin --profile desktop add file:D:\PROJECT\VibeProject\dsh-custom-presets
+   dsh plugin --profile desktop add file:D:\PROJECT\VibeProject\dsh-ptc-unrestricted-preset
    ```
 
    在支持 `link:` 的 pnpm 环境下，也可以用 `link:` 指向本地目录，便于开发时热重载。

@@ -1,5 +1,5 @@
 {
-  "name": "dsh-custom-presets",
+  "name": "dsh-ptc-unrestricted-preset",
   "version": "1.0.0",
   "description": "A DeepSeek Harness bundle that adds the PTC破限模式 agent preset, based on the shipped PTC preset with dsh-unrestricted mounted inside the preset scope.",
   "license": "MIT",
