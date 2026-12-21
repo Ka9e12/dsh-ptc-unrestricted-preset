@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "PTC破限模式",
-    "description": "PTC 能力全保留，dsh-unrestricted 固定生效；只作用于本模式，不动其他模式与全局开关。需已安装 dsh-unrestricted。"
+    "description": "完全保留原版PTC模式能力，仅让dsh-unrestricted 在此模式固定生效，永久具有破除模型审查限制的能力，不受全局的dsh-unrestricted插件开关影响；此模式可正常加载其他插件，需已安装 dsh-unrestricted。"
   }
 }
