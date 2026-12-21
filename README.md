@@ -24,19 +24,17 @@
 
 ## 安装
 
-1. 先安装破限插件本体（若尚未安装），可参考其 [README](https://github.com/yexi-by/dsh-unrestricted#readme)。桌面端示例：
+1. 在 DSH 的 **插件 → Add plugin** 中输入破限插件本体的 GitHub 仓库地址：
 
-   ```powershell
-   & "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add github:yexi-by/dsh-unrestricted
+   ```
+   https://github.com/yexi-by/dsh-unrestricted
    ```
 
-2. 安装本 bundle。在 DSH 的 **插件 → Add plugin** 中选择本目录，或使用 CLI：
+2. 同样在 **插件 → Add plugin** 中输入本 bundle 的 GitHub 仓库地址：
 
-   ```powershell
-   dsh plugin --profile desktop add file:D:\PROJECT\VibeProject\dsh-ptc-unrestricted-preset
    ```
-
-   在支持 `link:` 的 pnpm 环境下，也可以用 `link:` 指向本地目录，便于开发时热重载。
+   https://github.com/Ka9e12/dsh-ptc-unrestricted-preset
+   ```
 
 3. 重启 DSH 桌面端（或重启 `dsh web` 服务），新建会话，在模式列表中应能看到「PTC破限模式」。
 
