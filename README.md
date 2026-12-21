@@ -52,14 +52,7 @@
 
 把本仓库链接和下面这段提示词直接丢给你的 Agent 即可：
 
-> 请阅读 https://github.com/Ka9e12/dsh-ptc-unrestricted-preset 的 README，帮我在 DeepSeek Harness（DSH）中安装并启用「PTC破限模式」：确认同一个 profile 已安装破限插件本体 `dsh-unrestricted`（https://github.com/yexi-by/dsh-unrestricted），未安装则先安装；再安装本 bundle；不要改动全局 `dsh-unrestricted` 配置行和其他内置模式；完成后重启 DSH，并确认模式列表里出现「PTC破限模式」。
-
-Agent 可按以下步骤执行：
-
-1. 找到 DSH 的 profile（桌面端默认 `desktop`）和 CLI；桌面端 CLI 位于 `%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd`。
-2. 若破限插件本体未安装，执行 `dsh plugin --profile <profile> add github:yexi-by/dsh-unrestricted`。
-3. 执行 `dsh plugin --profile <profile> add github:Ka9e12/dsh-ptc-unrestricted-preset` 安装本 bundle（也可在插件 → Add plugin 中输入仓库地址）。
-4. 重启 DSH，新建会话，确认模式列表出现「PTC破限模式」，并确认全局 `unrestricted` 配置行未被改动。
+> 请阅读 https://github.com/Ka9e12/dsh-ptc-unrestricted-preset 的 README，帮我在 DeepSeek Harness（DSH）中安装并启用「PTC破限模式」：确认同一个 profile 已安装破限插件本体 `dsh-unrestricted`（https://github.com/yexi-by/dsh-unrestricted），未安装则先安装；再安装本 bundle；不要改动全局 `dsh-unrestricted` 配置行和其他内置模式；完成后提醒使用者重启 DSH，并查看模式列表里是否正确出现「PTC破限模式」。
 
 ## 使用与验证
 
