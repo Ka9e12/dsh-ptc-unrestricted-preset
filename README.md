@@ -50,8 +50,6 @@
 
 ## 自定义
 
-- 修改显示名、描述、排序：编辑 `cordis.patch.yml` 中 `preset-ptc-unrestricted` 行的 `name`、`description`、`order`。
-- 新增另一个固定破限的预设：复制一份预设行，改 `id`（小写字母、数字、连字符）与 `preset-<id>` 行 id，并把新 id 加入 `extraPresets`。
 - 若 DSH 升级后内置 PTC 预设变化，从新版本的内置 `ptc` 预设复制插件清单覆盖本预设的 `plugins`，保留末尾的 `unrestricted` 行。
 
 ## 许可
