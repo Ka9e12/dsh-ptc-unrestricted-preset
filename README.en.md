@@ -30,7 +30,7 @@ The rules and fusion logic are inlined from the upstream [`dsh-unrestricted`](ht
 
 | Dependency | Notes |
 | --- | --- |
-| DeepSeek Harness `^0.3.0-rc.4` | Verified on `0.3.0-rc.4`; the preset list is copied from that version's built-in `ptc` preset. |
+| DeepSeek Harness `>=0.3.0-rc.2` | Verified on `0.3.0-rc.4`; the preset list is copied from that version's built-in `ptc` preset. Declared compatible with `0.3.0-rc.2` and later. |
 
 ## Installation
 
