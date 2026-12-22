@@ -1,12 +1,11 @@
 # dsh-ptc-unrestricted-preset
 
-简体中文 | [English](README.en.md)
+PTC 破限预设
+保留原版 PTC 能力，内置破限规则并固定生效。
 
-为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）新增一个名为 **PTC破限模式** 的 Agent preset（模式）的 DSH bundle。
+面向 DeepSeek Harness 的 PTC 破限预设，在模式列表中新增 **PTC破限模式**：完全保留原版 PTC 模式的能力，内置破限规则并固定生效，永久保持破除模型审查限制的能力，不受任何全局开关影响。规则与融合逻辑内联自上游 [`dsh-unrestricted`](https://github.com/yexi-by/dsh-unrestricted)（作者 [@yexi-by](https://github.com/yexi-by)），安装本包即可使用，无需再安装它。
 
-**完全保留原版 PTC 模式能力**，并内置 PTC 破限规则：选中此模式即固定生效，永久具有破除模型审查限制的能力，不依赖任何全局开关。
-
-规则与融合逻辑内联自上游 [`dsh-unrestricted`](https://github.com/yexi-by/dsh-unrestricted)（作者 [@yexi-by](https://github.com/yexi-by)），感谢上游的破限提示词设计与实现。**本包自包含，安装本包即可使用，无需再安装 `dsh-unrestricted`。**
+简体中文 · [English](README.en.md)
 
 ## 特点
 

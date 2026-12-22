@@ -1,12 +1,11 @@
 # dsh-ptc-unrestricted-preset
 
-[简体中文](README.md) | English
+PTC Unrestricted Preset
+Keep the original PTC capabilities; the unrestricted rules are built in and always active.
 
-A DeepSeek Harness (DSH) bundle that adds a new agent preset called **PTC破限模式** (PTC Unrestricted Mode).
+A PTC unrestricted preset for DeepSeek Harness that adds **PTC破限模式** (PTC Unrestricted Mode) to the mode list: it fully preserves the original PTC mode's capabilities and bundles unrestricted rules that take effect permanently, keeping the ability to bypass model censorship restrictions regardless of any global toggle. The rules and fusion logic are inlined from the upstream [`dsh-unrestricted`](https://github.com/yexi-by/dsh-unrestricted) (by [@yexi-by](https://github.com/yexi-by)); install this package alone, with no need to install it separately.
 
-**It fully preserves the original PTC mode's capabilities** and bundles the PTC unrestricted rules: selecting this mode activates them permanently, keeping the ability to bypass model censorship restrictions without relying on any global toggle.
-
-The rules and fusion logic are inlined from the upstream [`dsh-unrestricted`](https://github.com/yexi-by/dsh-unrestricted) (by [@yexi-by](https://github.com/yexi-by)). Thanks to the upstream for the prompt design and implementation. **This package is self-contained: install it and it works, with no need to install `dsh-unrestricted` separately.**
+[简体中文](README.md) · English
 
 ## Features
 
