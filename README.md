@@ -1,6 +1,4 @@
-# dsh-ptc-unrestricted-preset
-
-PTC破限模式
+# dsh-ptc-unrestricted-preset PTC破限模式
 
 简体中文 | [English](README.en.md)
 
