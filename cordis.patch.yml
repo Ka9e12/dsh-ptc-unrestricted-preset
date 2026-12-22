@@ -1,14 +1,15 @@
 # Agent preset ptc-unrestricted: a copy of the shipped ptc preset with the
-# dsh-unrestricted plugin mounted inside the preset scope only.
-# The unrestricted row here is scoped to this preset; it does not affect any
-# other preset or the global profile.
+# prompt-fusion plugin bundled in this repository (package entry ./src/index.js)
+# mounted inside the preset scope only. The upstream dsh-unrestricted package is not
+# required; the bundled plugin fuses the unrestricted execution-mode rules
+# into this preset's system prompt and leaves every other preset untouched.
 - insert:
     - id: preset-ptc-unrestricted
       name: '@deepseek-ai/dsh-agent-preset'
       config:
         id: ptc-unrestricted
         name: PTC破限模式
-        description: 保留原版PTC模式能力，仅让dsh-unrestricted 在此模式固定生效，永久保持破除审查限制的能力，不受全局的dsh-unrestricted插件开关影响。
+        description: 保留原版PTC模式能力，内置破限规则并固定生效。此模式永久保持破除审查限制的能力，不受任何全局其他插件开关影响。
         order: 6
         plugins:
           - id: persona
@@ -140,17 +141,9 @@
             name: '@deepseek-ai/dsh-plugin-market/tools'
             disabled: true
           - id: unrestricted
-            name: dsh-unrestricted
-            # The plugin registers exact /api/dsh-unrestricted/* Fetch routes on
-            # the Host connection service. Those routes are process-wide and the
-            # global row already owns them; an isolated connection realm keeps
-            # this preset-scoped instance from re-registering them (which would
-            # fail the whole preset mount). Prompt assembly still applies inside
-            # this preset scope.
-            isolate:
-              connection: true
-            config:
-              enabled: true
-              stripHostIdentity: false
-              extraPresets:
-                - ptc-unrestricted
+            # Bundled fusion plugin: zero external dependencies, registers only a
+            # system-prompt/assemble listener scoped to this preset. It provides
+            # no services or routes, so it needs no isolate realm. The bare package
+            # name is required: preset rows resolve against the profile baseUrl,
+            # where relative specifiers would point at the profile directory.
+            name: dsh-ptc-unrestricted-preset

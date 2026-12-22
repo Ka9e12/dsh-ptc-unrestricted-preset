@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "PTC Unrestricted",
-    "description": "Preserves the original PTC mode's capabilities and makes dsh-unrestricted always active in this mode only, permanently maintaining the ability to bypass censorship restrictions, unaffected by the global dsh-unrestricted plugin toggle."
+    "description": "Preserves the original PTC mode's capabilities and permanently activates the bundled unrestricted rules in this mode only, with no dsh-unrestricted install and no dependency on any global toggle."
   }
 }
