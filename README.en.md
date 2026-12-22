@@ -1,5 +1,7 @@
 # dsh-ptc-unrestricted-preset
 
+PTC破限模式
+
 [简体中文](README.md) | English
 
 A DeepSeek Harness (DSH) bundle that adds a new agent preset called **PTC破限模式** (PTC Unrestricted Mode).
