@@ -10,7 +10,7 @@
 
 ## 特点
 
-- **原版 PTC 能力完整保留**：persona、工具集、计划模式、压缩、委派、技能、web、todo 等插件清单与参数均照抄内置 `ptc` 预设。
+- **原版 PTC 能力完整保留**：persona、工具集、计划模式、压缩、委派、技能、web、todo 等插件清单与参数以 DSH 0.4.0-rc.2 内置 `ptc` 预设为基线；并提前带上 0.4.1 master 中、已在 0.4.0-rc.1/rc.2 里存在的两行（`tool-cordis` 与 `tool-plugin-market`，两者均按 profile 条件启用），未包含尚未发布的 `tool-cua`。
 - **仅本模式固定生效**：选中「PTC破限模式」即由包内插件融合破限规则；不读取也不修改任何全局开关。
 - **不影响其他模式**：融合插件只对 `ptc-unrestricted` 预设生效，内置 `ptc`、`standard` 等其他预设保持原样。
 - **可正常加载其他插件**：本模式与内置 PTC 一样，正常加载你已安装的其他插件（工具、技能等）。
@@ -19,7 +19,7 @@
 ## 它做了什么
 
 - 声明新预设 `ptc-unrestricted`，显示名「PTC破限模式」，排在 `cordis` 之后。
-- 预设插件清单复制自内置 `ptc`，仅在末尾额外挂载一个本包内置的融合插件（通过包入口 `src/index.js` 加载）：
+- 预设插件清单以 0.4.0-rc.2 内置 `ptc` 为基线（委派相关的 `tool-subagent-control`、`tool-subagent`、`tool-subagent-fork` 与上游一样平铺挂载；`progress-updates` 无条件启用），并额外带上 `tool-cordis` 行与按 profile 条件启用的 `tool-plugin-market` 行，仅在末尾额外挂载一个本包内置的融合插件（通过包入口 `src/index.js` 加载）：
   - 监听 `system-prompt/assemble`，仅当当前会话的预设为 `ptc-unrestricted` 时，用内联的 `fuseSections` 把破限执行规则段落插入系统提示词（紧跟在 persona 之后，`interpolate: false`），并对 `plan:policy`、`tools:ptc-only`、`tool:structured_output` 追加对应说明；
   - 幂等：同一段落已存在时不会重复插入；
   - 委派出的子代理（context 含 `subagent:delegation`）容忍缺失 persona；
@@ -30,7 +30,7 @@
 
 | 依赖 | 说明 |
 | --- | --- |
-| DeepSeek Harness `>=0.3.0-rc.2` | 已在 `0.3.0-rc.4` 上验证；预设清单复制自该版本的内置 `ptc` 预设。声明上兼容 `0.3.0-rc.2` 及之后的版本。 |
+| DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` | 已在 `0.4.0-rc.1` 上验证（`progress-updates` 无条件启用，0.3.x 没有该包，不再支持）；预设清单与 `0.4.0-rc.2` 内置 `ptc` 对齐。 |
 
 ## 安装
 
@@ -58,11 +58,11 @@ https://github.com/Ka9e12/dsh-ptc-unrestricted-preset
 - 切回其他模式（如普通 PTC）：行为与安装本包之前一致。
 - 在设置页关闭或卸载全局 `dsh-unrestricted`：「PTC破限模式」不受影响。
 
-验证情况：`src/rules.js` 与上游 v0.2.20 逐字节一致；`fuseSections` 与内置插件的单元断言通过；bundle 在隔离的 `DSH_HOME` 中验证可被识别、预设行能激活、`agentPresets/list` 能列出该预设且无挂载失败诊断。
+验证情况：`src/rules.js` 与上游 v0.2.21 逐字节一致；`fuseSections` 与内置插件的单元断言通过；在隔离的 `DSH_HOME` 中用 DSH 0.4.0-rc.1 的 `--patch cordis.patch.yml --dump-config` 验证补丁可被组合器识别合并，输出含 `ptc-unrestricted`、`tool-cordis`、`progress-updates` 与 `dsh-ptc-unrestricted-preset`。
 
 ## 维护
 
-- 若 DSH 升级后内置 PTC 预设变化，从新版本的内置 `ptc` 预设复制插件清单覆盖本预设的 `plugins`，保留末尾的 `unrestricted` 行。
+- 若 DSH 升级后内置 PTC 预设变化，从新版本的内置 `ptc` 预设复制插件清单覆盖本预设的 `plugins`，保留末尾的 `unrestricted` 行；`tool-cua` 需等包含它的 DSH 版本（0.4.1 起）发布后再加入，否则当前版本会因缺少该包而挂载失败。
 - 若上游 `dsh-unrestricted` 更新了破限规则，可从其仓库重新同步 `src/rules.js` 并更新 `THIRD_PARTY_NOTICES.md` 中的版本说明。
 
 ## 致谢

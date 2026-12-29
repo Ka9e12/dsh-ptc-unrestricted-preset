@@ -10,7 +10,7 @@ The rules and fusion logic are inlined from the upstream [`dsh-unrestricted`](ht
 
 ## Features
 
-- **Original PTC capabilities preserved in full**: the persona, toolset, plan mode, compaction, delegation, skills, web, todo and other plugin lists and parameters are copied verbatim from the built-in `ptc` preset.
+- **Original PTC capabilities preserved in full**: the persona, toolset, plan mode, compaction, delegation, skills, web, todo and other plugin lists and parameters are based on the built-in `ptc` preset of DSH 0.4.0-rc.2, plus two rows from the 0.4.1 master that already exist in 0.4.0-rc.1/rc.2 (`tool-cordis` and `tool-plugin-market`, both gated on the profile); the unreleased `tool-cua` is not included.
 - **Active only in this mode**: selecting "PTC破限模式" fuses the unrestricted rules through the plugin bundled in this package; no global toggle is read or modified.
 - **Other modes unaffected**: the fusion plugin only applies to the `ptc-unrestricted` preset; built-in `ptc`, `standard` and other presets stay as they are.
 - **Other plugins still load**: like the built-in PTC, this mode loads the other plugins you have installed (tools, skills, etc.).
@@ -19,7 +19,7 @@ The rules and fusion logic are inlined from the upstream [`dsh-unrestricted`](ht
 ## What it does
 
 - Declares a new preset `ptc-unrestricted`, displayed as "PTC破限模式", ordered after `cordis`.
-- The preset's plugin list is copied from the built-in `ptc`, with one extra bundled fusion plugin appended at the end (loaded through the package entry `src/index.js`):
+- The preset's plugin list is based on the 0.4.0-rc.2 built-in `ptc` (the delegation rows `tool-subagent-control`, `tool-subagent`, `tool-subagent-fork` are flat like upstream, and `progress-updates` is enabled unconditionally), plus the `tool-cordis` row and the profile-gated `tool-plugin-market` row, with one extra bundled fusion plugin appended at the end (loaded through the package entry `src/index.js`):
   - Listens on `system-prompt/assemble`; only when the current session's preset is `ptc-unrestricted`, it uses the inlined `fuseSections` to insert the unrestricted execution-mode section into the system prompt (immediately after the persona, `interpolate: false`), and appends the corresponding notes to `plan:policy`, `tools:ptc-only` and `tool:structured_output`.
   - Idempotent: an existing section is never inserted twice.
   - Delegated subagents (whose context contains `subagent:delegation`) tolerate a missing persona.
@@ -30,7 +30,7 @@ The rules and fusion logic are inlined from the upstream [`dsh-unrestricted`](ht
 
 | Dependency | Notes |
 | --- | --- |
-| DeepSeek Harness `>=0.3.0-rc.2` | Verified on `0.3.0-rc.4`; the preset list is copied from that version's built-in `ptc` preset. Declared compatible with `0.3.0-rc.2` and later. |
+| DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` | Verified on `0.4.0-rc.1` (`progress-updates` is enabled unconditionally; 0.3.x lacks that package and is no longer supported); the preset list matches the `0.4.0-rc.2` built-in `ptc`. |
 
 ## Installation
 
@@ -58,11 +58,11 @@ Give your agent this repository link and the prompt below:
 - Switch back to other modes (e.g. plain PTC): behavior is the same as before installing this package.
 - Disable or uninstall the global `dsh-unrestricted` in settings: "PTC破限模式" is unaffected.
 
-Verification: `src/rules.js` is byte-identical to upstream v0.2.20; unit assertions for `fuseSections` and the bundled plugin pass; the bundle was verified in an isolated `DSH_HOME` to be recognized, to activate the preset row, and `agentPresets/list` lists the preset with no mount-failure diagnostics.
+Verification: `src/rules.js` is byte-identical to upstream v0.2.21; unit assertions for `fuseSections` and the bundled plugin pass; in an isolated `DSH_HOME`, DSH 0.4.0-rc.1's `--patch cordis.patch.yml --dump-config` confirms the patch is recognized and merged by the composer, and the output contains `ptc-unrestricted`, `tool-cordis`, `progress-updates` and `dsh-ptc-unrestricted-preset`.
 
 ## Maintenance
 
-- If DSH changes its built-in PTC preset after an upgrade, copy the plugin list from the new version's built-in `ptc` preset to overwrite this preset's `plugins`, keeping the trailing `unrestricted` row.
+- If DSH changes its built-in PTC preset after an upgrade, copy the plugin list from the new version's built-in `ptc` preset to overwrite this preset's `plugins`, keeping the trailing `unrestricted` row; add `tool-cua` only once a DSH release ships it (0.4.1+), otherwise it fails to mount on current versions.
 - If upstream `dsh-unrestricted` updates its unrestricted rules, resync `src/rules.js` from that repository and update the version note in `THIRD_PARTY_NOTICES.md`.
 
 ## Acknowledgements

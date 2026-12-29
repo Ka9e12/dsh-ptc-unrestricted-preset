@@ -1,6 +1,6 @@
 {
   "name": "dsh-ptc-unrestricted-preset",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A DeepSeek Harness bundle that adds the PTC破限模式 agent preset, based on the shipped PTC preset with unrestricted prompt-fusion rules bundled in (no dsh-unrestricted install needed).",
   "license": "MIT",
   "type": "module",
@@ -13,7 +13,7 @@
     "agent-preset"
   ],
   "engines": {
-    "dsh": ">=0.3.0-rc.2"
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
   },
   "files": [
     "cordis.patch.yml",

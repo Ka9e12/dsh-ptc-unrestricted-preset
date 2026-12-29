@@ -2,7 +2,7 @@
 
 ## dsh-unrestricted
 
-`src/rules.js` 原样内联自 [yexi-by/dsh-unrestricted](https://github.com/yexi-by/dsh-unrestricted)（v0.2.20，MIT License，Copyright (c) 2026 yexi-by）；`src/index.js` 的融合逻辑改编自该项目的 `src/node.js`。本仓库不再依赖安装 `dsh-unrestricted` 包。
+`src/rules.js` 原样内联自 [yexi-by/dsh-unrestricted](https://github.com/yexi-by/dsh-unrestricted)（v0.2.21，MIT License，Copyright (c) 2026 yexi-by）；`src/index.js` 的融合逻辑改编自该项目的 `src/node.js`。本仓库不再依赖安装 `dsh-unrestricted` 包。
 
 ```text
 MIT License
